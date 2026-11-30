@@ -5,6 +5,7 @@ import MediaPlaceholder from '../components/MediaPlaceholder.jsx';
 
 // Profile page:
 // Allows authenticated users to customize their profile.
+// Users can select an image from their device instead of entering an image URL.
 // Changes are sent to the parent component through onSave.
 
 export default function Profile({ user, teams = [], onSave }) {
@@ -22,6 +23,46 @@ export default function Profile({ user, teams = [], onSave }) {
         setFavorite(user?.favorite_team || '');
         setMessage('');
     }, [user]);
+
+    // Read the selected image and convert it into a Base64 string.
+    function handleAvatarChange(e) {
+        const file = e.target.files?.[0];
+
+        if (!file) return;
+
+        // Only allow image files.
+        if (!file.type.startsWith('image/')) {
+            setMessage('Please select a valid image file.');
+            e.target.value = '';
+            return;
+        }
+
+        // Limit the image size to 2 MB.
+        if (file.size > 2 * 1024 * 1024) {
+            setMessage('Image must be smaller than 2 MB.');
+            e.target.value = '';
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = () => {
+            setAvatar(reader.result);
+            setMessage('Photo selected! Remember to save your profile.');
+        };
+
+        reader.onerror = () => {
+            setMessage('Unable to read the selected image.');
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+    // Remove the current profile picture.
+    function removeAvatar() {
+        setAvatar('');
+        setMessage('Profile picture removed. Remember to save your profile.');
+    }
 
     // Display a login message if nobody is authenticated.
     if (!user) {
@@ -110,20 +151,31 @@ export default function Profile({ user, teams = [], onSave }) {
                     onSubmit={save}
                 >
 
-                    {/* AVATAR URL */}
+                    {/* PROFILE PICTURE UPLOAD */}
                     <label>
-                        Avatar image URL
+                        Profile picture
 
                         <input
-                            type="url"
-                            value={avatar}
-                            onChange={e => {
-                                setAvatar(e.target.value);
-                                setMessage('');
-                            }}
-                            placeholder="https://example.com/avatar.jpg"
+                            type="file"
+                            accept="image/*"
+                            onChange={handleAvatarChange}
                         />
+
+                        <small>
+                            Choose an image from your device. Maximum size: 2 MB.
+                        </small>
                     </label>
+
+                    {/* REMOVE PROFILE PICTURE */}
+                    {avatar && (
+                        <button
+                            type="button"
+                            className="btn"
+                            onClick={removeAvatar}
+                        >
+                            Remove profile picture
+                        </button>
+                    )}
 
                     {/* BIO */}
                     <label>
