@@ -1,58 +1,247 @@
-// Ten starter trivia questions. You can change text, choices, or answer indexes here.
-export const quizQuestions = [
+export const quizCategories = [
   {
-    q: 'Which driver has the number 44?',
-    options: ['Max Verstappen', 'Lewis Hamilton', 'Charles Leclerc', 'Lando Norris'],
-    answer: 1,
-  },
-  {
-    q: 'Which team is associated with papaya orange?',
-    options: ['Ferrari', 'Mercedes', 'McLaren', 'Alpine'],
-    answer: 2,
-  },
-  {
-    q: 'What is the name of the Monaco circuit?',
-    options: ['Circuit de Monaco', 'Monza', 'Silverstone', 'Suzuka'],
-    answer: 0,
-  },
-  {
-    q: 'How many drivers compete on the 2026 grid?',
-    options: ['18', '20', '22', '24'],
-    answer: 2,
-  },
-  {
-    q: 'Which circuit hosts the British Grand Prix?',
-    options: ['Spa', 'Silverstone', 'Monza', 'Zandvoort'],
-    answer: 1,
-  },
-  {
-    q: 'What does DRS stand for?',
-    options: [
-      'Driver Racing System',
-      'Drag Reduction System',
-      'Dynamic Race Speed',
-      'Downforce Reset System',
+    id: "drivers",
+    number: "01",
+    title: "Driver Challenge",
+    subtitle: "Know the names behind the helmets.",
+    description:
+      "Test your knowledge of famous Formula 1 drivers, their countries, and careers.",
+    icon: "DRIVER",
+    accent: "#e10600",
+    questions: [
+      {
+        q: "Which country is Max Verstappen from?",
+        options: ["Belgium", "Netherlands", "Germany", "Austria"],
+        answer: 1,
+        fact: "Max Verstappen races under the Dutch flag.",
+      },
+      {
+        q: "What is Lewis Hamilton’s nationality?",
+        options: ["Australian", "Canadian", "British", "American"],
+        answer: 2,
+        fact: "Lewis Hamilton is British and was born in Stevenage, England.",
+      },
+      {
+        q: "Which driver is famously nicknamed “The Iceman”?",
+        options: [
+          "Kimi Räikkönen",
+          "Fernando Alonso",
+          "Sebastian Vettel",
+          "Jenson Button",
+        ],
+        answer: 0,
+        fact: "Kimi Räikkönen became widely known as “The Iceman”.",
+      },
+      {
+        q: "Ayrton Senna represented which country?",
+        options: ["Portugal", "Argentina", "Brazil", "Italy"],
+        answer: 2,
+        fact: "Ayrton Senna was a Brazilian racing driver.",
+      },
+      {
+        q: "Which driver won the 2005 and 2006 Formula 1 World Championships?",
+        options: [
+          "Michael Schumacher",
+          "Fernando Alonso",
+          "Kimi Räikkönen",
+          "Felipe Massa",
+        ],
+        answer: 1,
+        fact: "Fernando Alonso won consecutive world titles in 2005 and 2006.",
+      },
+      {
+        q: "Michael Schumacher is associated with which country?",
+        options: ["Switzerland", "Germany", "Austria", "France"],
+        answer: 1,
+        fact: "Michael Schumacher is German.",
+      },
+      {
+        q: "Which driver is known for the nickname “Honey Badger”?",
+        options: [
+          "Daniel Ricciardo",
+          "Mark Webber",
+          "Oscar Piastri",
+          "Lando Norris",
+        ],
+        answer: 0,
+        fact: "Daniel Ricciardo adopted the Honey Badger nickname.",
+      },
+      {
+        q: "Charles Leclerc comes from which country?",
+        options: ["France", "Monaco", "Italy", "Spain"],
+        answer: 1,
+        fact: "Charles Leclerc is from Monaco.",
+      },
     ],
-    answer: 1,
   },
   {
-    q: 'Which Grand Prix takes place at Suzuka?',
-    options: ['Japanese GP', 'Chinese GP', 'Singapore GP', 'Australian GP'],
-    answer: 0,
+    id: "teams",
+    number: "02",
+    title: "Constructor Challenge",
+    subtitle: "Every team has a story. Know yours?",
+    description:
+      "Identify constructors, their origins, and iconic Formula 1 team history.",
+    icon: "TEAM",
+    accent: "#e10600",
+    questions: [
+      {
+        q: "Ferrari’s Formula 1 team is based in which country?",
+        options: ["France", "Germany", "Italy", "United Kingdom"],
+        answer: 2,
+        fact: "Scuderia Ferrari is based in Maranello, Italy.",
+      },
+      {
+        q: "Which team uses the nickname “The Silver Arrows”?",
+        options: ["Mercedes", "McLaren", "Williams", "Haas"],
+        answer: 0,
+        fact: "Mercedes is widely known as the Silver Arrows.",
+      },
+      {
+        q: "Red Bull Racing is an Austrian-licensed Formula 1 constructor. True or false?",
+        options: [
+          "True",
+          "False",
+          "Only before 2010",
+          "Only in endurance racing",
+        ],
+        answer: 0,
+        fact: "Red Bull Racing competes under an Austrian licence.",
+      },
+      {
+        q: "Which team was founded by Bruce McLaren?",
+        options: ["Lotus", "McLaren", "Tyrrell", "Brabham"],
+        answer: 1,
+        fact: "Bruce McLaren founded the McLaren racing team.",
+      },
+      {
+        q: "Which of these is a British Formula 1 constructor?",
+        options: ["Ferrari", "Sauber", "Williams", "Renault"],
+        answer: 2,
+        fact: "Williams is a British motor racing team.",
+      },
+      {
+        q: "Which team is associated with the Prancing Horse emblem?",
+        options: ["Alpine", "Ferrari", "Mercedes", "Aston Martin"],
+        answer: 1,
+        fact: "The Prancing Horse is the famous Ferrari emblem.",
+      },
+      {
+        q: "Aston Martin’s traditional racing colour is commonly called what?",
+        options: [
+          "Papaya orange",
+          "British racing green",
+          "Rosso corsa",
+          "Silver arrow",
+        ],
+        answer: 1,
+        fact: "Aston Martin is strongly associated with British racing green.",
+      },
+      {
+        q: "Which team competed as Jordan before later becoming Force India and Racing Point?",
+        options: [
+          "Alpine",
+          "Haas",
+          "The Silverstone-based team now known as Aston Martin",
+          "Sauber",
+        ],
+        answer: 2,
+        fact: "The Silverstone team lineage includes Jordan, Force India, Racing Point, and Aston Martin.",
+      },
+    ],
   },
   {
-    q: 'Which team is represented by a prancing horse?',
-    options: ['Aston Martin', 'Williams', 'Ferrari', 'Haas'],
-    answer: 2,
-  },
-  {
-    q: 'Which race is known for the Las Vegas Strip Circuit?',
-    options: ['Qatar GP', 'Las Vegas GP', 'Miami GP', 'United States GP'],
-    answer: 1,
-  },
-  {
-    q: 'How many points does this F1 Pad quiz award per correct answer?',
-    options: ['5', '10', '15', '20'],
-    answer: 1,
+    id: "general",
+    number: "03",
+    title: "Grand Prix Knowledge",
+    subtitle: "Rules, circuits, flags, and race craft.",
+    description:
+      "A wider test of Formula 1 rules, race weekends, circuits, and terminology.",
+    icon: "F1",
+    accent: "#e10600",
+    questions: [
+      {
+        q: "What does a chequered flag signal?",
+        options: [
+          "Session suspended",
+          "The end of a session or race",
+          "A driver penalty",
+          "A wet track",
+        ],
+        answer: 1,
+        fact: "The chequered flag marks the end of a race or session.",
+      },
+      {
+        q: "What does “pole position” mean?",
+        options: [
+          "Starting first on the grid",
+          "Starting from the pit lane",
+          "Fastest lap during the race",
+          "Leading the championship",
+        ],
+        answer: 0,
+        fact: "Pole position is the first starting position, usually earned through qualifying.",
+      },
+      {
+        q: "What is the pit lane primarily used for?",
+        options: [
+          "Spectator access",
+          "Car servicing and pit stops",
+          "Overtaking practice",
+          "Parc fermé storage",
+        ],
+        answer: 1,
+        fact: "Teams use the pit lane for pit stops, servicing, and other controlled procedures.",
+      },
+      {
+        q: "Which circuit is famous for running through the streets of Monte Carlo?",
+        options: ["Monza", "Suzuka", "Circuit de Monaco", "Silverstone"],
+        answer: 2,
+        fact: "The Monaco Grand Prix is held on the Circuit de Monaco.",
+      },
+      {
+        q: "What does a blue flag generally warn a driver about during a race?",
+        options: [
+          "A faster car is approaching to lap them",
+          "The track is slippery",
+          "The session has ended",
+          "A safety car is entering",
+        ],
+        answer: 0,
+        fact: "A blue flag generally warns a driver that a faster car is approaching to lap them.",
+      },
+      {
+        q: "What is a formation lap?",
+        options: [
+          "A lap after the chequered flag",
+          "The lap drivers complete before the race start",
+          "A lap used only for pit stops",
+          "The fastest lap of qualifying",
+        ],
+        answer: 1,
+        fact: "Drivers complete a formation lap before lining up on the grid for the race start.",
+      },
+      {
+        q: "What is the main purpose of a safety car?",
+        options: [
+          "To lead the podium lap",
+          "To neutralise the race pace for safety reasons",
+          "To set the fastest lap",
+          "To test new tyres",
+        ],
+        answer: 1,
+        fact: "The safety car controls the field and neutralises racing when conditions require it.",
+      },
+      {
+        q: "In a standard Grand Prix weekend, what is qualifying used to determine?",
+        options: [
+          "The championship winner",
+          "The starting grid order",
+          "The fastest pit crew",
+          "The tyre supplier",
+        ],
+        answer: 1,
+        fact: "Qualifying determines the starting order for the Grand Prix.",
+      },
+    ],
   },
 ];

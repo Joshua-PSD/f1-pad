@@ -1,38 +1,106 @@
-
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { NavLink, Link, useNavigate } from "react-router-dom";
 
-// Navigation component: keeps links in one place
-// and displays account actions.
 export default function NavBar({ user, onLogout }) {
   const navigate = useNavigate();
 
+  const navClass = ({ isActive }) => `nav-link${isActive ? " active" : ""}`;
+
   return (
-    <header className="nav">
-      <Link className="brand" to="/">
+    <aside className="nav">
+      <Link className="brand" to="/" aria-label="F1 Pad home">
         F1<span>PAD</span>
       </Link>
 
-      <nav>
-        <Link to="/">Overview</Link>
-        <Link to="/drivers">Drivers</Link>
-        <Link to="/teams">Teams & Cars</Link>
-        <Link to="/tracks">Circuits</Link>
-        <Link to="/quiz">Trivia</Link>
-        <Link to="/profile">Profile</Link>
+      <div className="nav-section-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <NavLink end to="/" className={navClass}>
+          <span className="nav-icon" aria-hidden="true">
+            ⌂
+          </span>
+          <span>Dashboard</span>
+        </NavLink>
+
+        <NavLink to="/quiz" className={navClass}>
+          <span className="nav-icon" aria-hidden="true">
+            ▣
+          </span>
+          <span>Quiz Arena</span>
+          <span className="nav-link-mark" aria-hidden="true">
+            ›
+          </span>
+        </NavLink>
+
+        <NavLink to="/drivers" className={navClass}>
+          <span className="nav-icon" aria-hidden="true">
+            ♙
+          </span>
+          <span>Drivers</span>
+        </NavLink>
+
+        <NavLink to="/teams" className={navClass}>
+          <span className="nav-icon" aria-hidden="true">
+            ▤
+          </span>
+          <span>Teams & Cars</span>
+        </NavLink>
+
+        <NavLink to="/tracks" className={navClass}>
+          <span className="nav-icon" aria-hidden="true">
+            ◎
+          </span>
+          <span>Circuits</span>
+        </NavLink>
+
+        <NavLink to="/fia-car" className={navClass}>
+          <span className="nav-icon" aria-hidden="true">
+            🏎
+          </span>
+          <span>2026 FIA Car</span>
+        </NavLink>
+      </nav>
+
+      <div className="nav-section-label nav-section-secondary">PERSONAL</div>
+
+      <nav aria-label="Personal navigation">
+        <NavLink to="/profile" className={navClass}>
+          <span className="nav-icon" aria-hidden="true">
+            ◉
+          </span>
+          <span>My Profile</span>
+        </NavLink>
 
         {user?.role === "admin" && (
-          <Link to="/admin">Manage DB</Link>
+          <NavLink to="/admin" className={navClass}>
+            <span className="nav-icon" aria-hidden="true">
+              ⚙
+            </span>
+            <span>Manage DB</span>
+          </NavLink>
         )}
       </nav>
+
+      <div className="nav-spacer" />
 
       <div className="nav-account">
         {user ? (
           <>
-            <span className="nav-user">{user.username}</span>
+            <div className="nav-account-user">
+              <span className="nav-avatar" aria-hidden="true">
+                {user.username?.charAt(0)?.toUpperCase() || "F"}
+              </span>
+
+              <span className="nav-user-details">
+                <strong className="nav-user">{user.username}</strong>
+
+                <small>
+                  {user.role === "admin" ? "Administrator" : "F1 Pad member"}
+                </small>
+              </span>
+            </div>
 
             <button
-              className="btn small"
+              className="btn small nav-logout"
               onClick={() => {
                 onLogout();
                 navigate("/login");
@@ -43,13 +111,16 @@ export default function NavBar({ user, onLogout }) {
           </>
         ) : (
           <>
-            <Link to="/login">Log in</Link>
-            <Link to="/signup" className="btn small red">
-              Join
+            <Link to="/login" className="nav-login">
+              Log in
+            </Link>
+
+            <Link to="/signup" className="btn small red nav-join">
+              Join F1 Pad
             </Link>
           </>
         )}
       </div>
-    </header>
+    </aside>
   );
 }

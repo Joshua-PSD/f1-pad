@@ -1,0 +1,258 @@
+.fia-viewer-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 32px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  box-sizing: border-box;
+}
+
+.fia-viewer-header {
+  margin-bottom: 28px;
+}
+
+.fia-viewer-header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.fia-viewer-header p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.fia-car-container {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border, #383838);
+  border-radius: 12px;
+}
+
+.fia-car-display {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #071b3d;
+  border-radius: 8px;
+}
+
+.fia-car-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.fia-car-image:hover {
+  transform: scale(1.02);
+}
+
+.fia-image-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--color-muted);
+  text-align: center;
+  background: #071b3d;
+  z-index: 2;
+}
+
+.fia-image-fallback span {
+  font-size: 32px;
+}
+
+.fia-image-fallback p {
+  font-size: 14px;
+}
+
+.fia-fullscreen-button {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 5;
+  padding: 10px 15px;
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border, #444);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.fia-fullscreen-button:hover {
+  background: #e10600;
+  border-color: #e10600;
+  color: white;
+}
+
+.fia-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  box-sizing: border-box;
+  padding: 40px;
+  border-radius: 0;
+  background: #111;
+}
+
+.fia-fullscreen .fia-car-image {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.fia-close-fullscreen {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  padding: 10px 15px;
+  color: white;
+  background: #e10600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.fia-image-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 4px 2px;
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.fia-angle-section {
+  margin-top: 24px;
+}
+
+.fia-angle-section h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.fia-angle-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.fia-angle-button {
+  min-height: 55px;
+  padding: 12px;
+  color: var(--color-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border, #383838);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.fia-angle-button:hover {
+  color: white;
+  border-color: #e10600;
+}
+
+.fia-angle-button.active {
+  color: white;
+  background: #e10600;
+  border-color: #e10600;
+}
+
+.fia-information {
+  margin-top: 28px;
+  padding: 22px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border, #383838);
+  border-radius: 10px;
+}
+
+.fia-information h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.fia-information p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .fia-viewer-page {
+    padding: 20px;
+  }
+
+  .fia-viewer-header h1 {
+    font-size: 25px;
+  }
+
+  .fia-car-container {
+    padding: 12px;
+  }
+
+  .fia-car-display {
+    max-height: none;
+  }
+
+  .fia-angle-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fia-fullscreen {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fia-viewer-page {
+    padding: 14px;
+  }
+
+  .fia-car-container {
+    padding: 8px;
+  }
+
+  .fia-angle-button {
+    font-size: 11px;
+  }
+
+  .fia-information {
+    padding: 16px;
+  }
+}
